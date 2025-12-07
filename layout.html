@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>URL Shortener</title>
+    <style>
+      body{font-family:Segoe UI,Roboto,Arial;margin:2rem;background:#f7f7f7;color:#222}
+      .container{max-width:720px;margin:0 auto;background:#fff;padding:1.5rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+      header{margin-bottom:1rem}
+      input[type="text"]{width:100%;padding:0.6rem;border:1px solid #ddd;border-radius:6px}
+      button{padding:0.6rem 1rem;border-radius:6px;border:none;background:#2b6cb0;color:#fff;cursor:pointer}
+      .msg{padding:0.6rem;border-radius:6px;margin-bottom:1rem}
+      .error{background:#ffe6e6;color:#8b0000}
+      .success{background:#e6ffed;color:#025400}
+      .short-box{word-break:break-all;padding:0.6rem;border:1px dashed #ccc;border-radius:6px;margin-top:1rem;background:#fafafa}
+      footer{font-size:0.85rem;color:#666;margin-top:1rem;text-align:center}
+      a.code-link{font-weight:600;color:#2b6cb0;text-decoration:none}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Simple URL Shortener</h1>
+        <p>Paste a long URL and get a short code.</p>
+      </header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="msg {{ 'error' if category=='error' else 'success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>
+        Built with Python + Flask — <small>sqlite storage</small>
+      </footer>
+    </div>
+  </body>
+</html>

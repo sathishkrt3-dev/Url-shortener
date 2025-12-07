@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Statistics for {{ row['code'] }}</h2>
+<ul>
+  <li>Original URL: <a href="{{ row['original_url'] }}">{{ row['original_url'] }}</a></li>
+  <li>Created at (UTC): {{ row['created_at'] }}</li>
+  <li>Visits: {{ row['visits'] }}</li>
+</ul>
+{% endblock %}
